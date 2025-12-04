@@ -11,3 +11,11 @@ def read_grades():
 
 add_grade("Sai", 90)
 read_grades()
+
+def calculate_average():
+    with open("grades.txt", "r") as file:
+        lines = file.readlines()
+        marks = [int(x.split(",")[1]) for x in lines]
+        print("Average:", sum(marks)/len(marks))
+
+calculate_average()
